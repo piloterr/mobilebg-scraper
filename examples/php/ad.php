@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php ad.php
 
 $params = http_build_query([
-    'query' => 'https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya',
+    'query' => 'https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/mobilebg/ad?' . $params);

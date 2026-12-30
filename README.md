@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Mobile.bg Scraper API by Piloterr – scrape Mobile.bg data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mobilebg-scraper"><img src="images/banner.png" alt="Mobile.bg Scraper API by Piloterr – scrape Mobile.bg data as JSON" width="100%"></a>
 </p>
 
 # Mobile.bg Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Mobile.bg Scraper API** lets you extract public data from Mobile.bg as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Mobile.bg Ad API** — Read a Mobile.bg car ad from its URL, with price, place, mileage, and the seller name.
-- **Mobile.bg Search API** — List Mobile.bg car ads for a keyword or a listing URL, with price, place, year, and mileage.
+- **Mobile.bg Ad API** — Read one Mobile.bg car ad from its URL: price, place, production date, mileage, engine, gearbox, photos, seller name and seller text.
+- **Mobile.bg Search API** — Search car ads on Mobile.bg, the Bulgarian marketplace, by make and model or listing URL, with price, place, year, mileage and engine data.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Mobile.bg Ad API](#mobilebg-ad-api) | `/v2/mobilebg/ad` | 100 | Read a Mobile.bg car ad from its URL, with price, place, mileage, and the seller name. |
-| [Mobile.bg Search API](#mobilebg-search-api) | `/v2/mobilebg/search` | 100 | List Mobile.bg car ads for a keyword or a listing URL, with price, place, year, and mileage. |
+| [Mobile.bg Ad API](#mobilebg-ad-api) | `/v2/mobilebg/ad` | 100 | Read one Mobile.bg car ad from its URL |
+| [Mobile.bg Search API](#mobilebg-search-api) | `/v2/mobilebg/search` | 100 | Search car ads on Mobile.bg, the Bulgarian marketplace, by make and model or listing URL, with price, place, year, mileage and engine data. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Mobile.bg Ad API
 
-Read a Mobile.bg car ad from its URL, with price, place, mileage, and the seller name.
+Read one Mobile.bg car ad from its URL: price, place, production date, mileage, engine, gearbox, photos, seller name and seller text.
 
 `GET | POST https://api.piloterr.com/v2/mobilebg/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read a Mobile.bg car ad from its URL, with price, place, mileage, and the seller
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Mobile.bg ad URL. |
+| `query` | string | ✅ | Full URL of one Mobile.bg ad, such as a url value returned by Mobile.bg Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/mobilebg/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya",
+        "query": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin",
     },
     timeout=120,
 )
@@ -108,7 +108,7 @@ type MobileBgAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya",
+  "query": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/mobilebg/ad?${params}`, {
@@ -129,7 +129,7 @@ POST https://api.piloterr.com/v2/mobilebg/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya"}
+{"query": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin"}
 ```
 </details>
 
@@ -139,25 +139,25 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "11794493197623634",
-  "url": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya",
+  "id": "11785746636843340",
+  "url": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin",
   "fuel": "Бензинов",
-  "name": "Audi S8 Гаранция",
-  "year": 2021,
-  "image": "https://mobistatic4.focus.bg/mobile/photosorg/634/1/big1/11794493197623634_XX.webp",
-  "power": 571,
-  "price": 57500,
+  "name": "Audi A1 1.4 Бензин",
+  "year": 2011,
+  "image": "https://mobistatic2.focus.bg/mobile/photosorg/340/1/big1/11785746636843340_ej.webp",
+  "power": 120,
+  "price": 4500,
   "images": [
-    "https://mobistatic4.focus.bg/mobile/photosorg/634/1/big1/11794493197623634_XX.webp",
-    "https://mobistatic4.focus.bg/mobile/photosorg/634/1/big1/11794493197623634_Ch.webp"
+    "https://mobistatic2.focus.bg/mobile/photosorg/340/1/big1/11785746636843340_ej.webp",
+    "https://mobistatic2.focus.bg/mobile/photosorg/340/1/big1/11785746636843340_GL.webp"
   ],
-  "mileage": 92000,
-  "location": "гр. София",
-  "produced": "януари 2021",
+  "mileage": 156789,
+  "location": "гр. Габрово",
+  "produced": "май 2011",
   "attributes": [
     {
       "name": "Дата на производство",
-      "value": "януари 2021"
+      "value": "май 2011"
     },
     {
       "name": "Двигател",
@@ -165,12 +165,12 @@ Example response from the API reference, abridged — real values depend on the 
     }
   ],
   "price_note": "Не се начислява ДДС",
-  "description": "Автомобилът е в перфектно състояние един собственик, на реални 92 000км с пълна сервизна история единствено и само в официалното представ…",
+  "description": "Нов внос от Германия без забележки отвън и отвътре Двигател скорости ходова част перфектно състояние\nВиж всички обяви в\npandpauto.bazar.b…",
   "seller_name": "example",
-  "transmission": "Автоматична",
-  "power_display": "571 к.с.",
-  "price_display": "57 500 €",
-  "mileage_display": "92000 км"
+  "transmission": "Ръчна",
+  "power_display": "120 к.с.",
+  "price_display": "4 500 €",
+  "mileage_display": "156789 км"
 }
 ```
 
@@ -178,32 +178,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `fuel` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `image` | string |  |
-| `power` | integer |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `mileage` | integer |  |
-| `location` | string |  |
-| `produced` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Ad number on Mobile.bg. |
+| `url` | string | URL of the ad. |
+| `fuel` | string | Engine fuel, in Bulgarian. |
+| `name` | string | Title of the ad. |
+| `year` | integer | Production year. |
+| `image` | string | URL of the main photo. |
+| `power` | integer | Power in horsepower. |
+| `price` | integer | Asking price as a number. |
+| `images` | string[] | Photo URLs. |
+| `mileage` | integer | Mileage in kilometres. |
+| `location` | string | Place of the car. |
+| `produced` | string | Production month and year as written. |
+| `attributes[]` | object[] | Main characteristics of the ad as name and value pairs. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `price_note` | string |  |
-| `description` | string |  |
-| `seller_name` | string |  |
-| `transmission` | string |  |
-| `power_display` | string |  |
-| `price_display` | string |  |
-| `mileage_display` | string |  |
+| `price_note` | string | Tax note shown with the price, in Bulgarian. |
+| `description` | string | Free text written by the seller. |
+| `seller_name` | string | Seller name shown on the page, null when there is none. |
+| `transmission` | string | Gearbox type, in Bulgarian. |
+| `power_display` | string | Power as written on the page. |
+| `price_display` | string | Price as written on the page. |
+| `mileage_display` | string | Mileage as written on the page. |
 
 ## Mobile.bg Search API
 
-List Mobile.bg car ads for a keyword or a listing URL, with price, place, year, and mileage.
+Search car ads on Mobile.bg, the Bulgarian marketplace, by make and model or listing URL, with price, place, year, mileage and engine data.
 
 `GET | POST https://api.piloterr.com/v2/mobilebg/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -211,7 +211,7 @@ List Mobile.bg car ads for a keyword or a listing URL, with price, place, year, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Mobile.bg listing URL. |
+| `query` | string | ✅ | A keyword made of a car make and an optional model, or a Mobile.bg listing URL. |
 
 ### Python example
 
@@ -301,32 +301,52 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "11794493197623634",
-      "url": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya",
+      "id": "11785746636843340",
+      "url": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin",
       "fuel": "Бензинов",
-      "name": "Audi S8 Гаранция",
-      "year": 2021,
-      "color": "Черен",
-      "image": "https://mobistatic4.focus.bg/mobile/photosorg/634/1/11794493197623634_XX.webp",
-      "power": 571,
-      "price": 57500,
-      "mileage": 92000,
-      "location": "обл. София, гр. София",
-      "body_type": "Стреч лимузина",
+      "name": "Audi A1 1.4 Бензин",
+      "year": 2011,
+      "color": "Червен",
+      "image": "https://mobistatic2.focus.bg/mobile/photosorg/340/1/11785746636843340_ej.webp",
+      "power": 120,
+      "price": 4500,
+      "mileage": 156789,
+      "location": "обл. Габрово, гр. Габрово",
+      "body_type": "Хечбек",
+      "price_note": "Не се начислява ДДС",
+      "seller_name": "example",
+      "transmission": "Ръчна",
+      "power_display": "120 к.с.",
+      "price_display": "4 500 €",
+      "mileage_display": "156 789 км"
+    },
+    {
+      "id": "11743528880414850",
+      "url": "https://www.mobile.bg/obiava-11743528880414850-audi-a1-30tfsi",
+      "fuel": "Бензинов",
+      "name": "Audi A1 30TFSi",
+      "year": 2020,
+      "color": "Бял",
+      "image": "https://mobistatic2.focus.bg/mobile/photosorg/850/1/11743528880414850_IG.webp",
+      "power": 116,
+      "price": 18990,
+      "mileage": 49000,
+      "location": "обл. Хасково, гр. Хасково",
+      "body_type": "Хечбек",
       "price_note": "Не се начислява ДДС",
       "seller_name": "example",
       "transmission": "Автоматична",
-      "power_display": "571 к.с.",
-      "price_display": "57 500 €",
-      "mileage_display": "92 000 км"
+      "power_display": "116 к.с.",
+      "price_display": "18 990 €",
+      "mileage_display": "49 000 км"
     }
   ],
   "pagination": {
-    "next": "https://www.mobile.bg/obiavi/avtomobili-dzhipove/p-2",
+    "next": "https://www.mobile.bg/obiavi/avtomobili-dzhipove/audi/p-2",
     "page": 1,
     "per_page": 19,
     "total_pages": 150,
-    "total_results": 143283
+    "total_results": 14240
   }
 }
 ```
@@ -335,7 +355,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display, price_note, location, year, mileage, mileage_display, fuel, transmission, power, power_display, color, bod |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].fuel` | string |  |
@@ -354,7 +374,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].power_display` | string |  |
 | `results[].price_display` | string |  |
 | `results[].mileage_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (ads on this page), total_results, total_pages and next (URL of the next page, null on the last one). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -388,7 +408,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Mobile.bg plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Mobile.bg plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -404,7 +424,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/mobilebg/ad` **100**, `/v2/mobilebg/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/mobilebg/ad` **100**, `/v2/mobilebg/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper) for plans.
 
 ### What data does the Mobile.bg API return?
 
@@ -432,31 +452,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mobilebg-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mobilebg-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mobilebg-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Mobile.bg is a trademark of its respective owner. This repository is not affiliated with or endorsed by Mobile.bg. Examples are released under the MIT license.</sub>

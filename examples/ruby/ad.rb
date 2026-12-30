@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/mobilebg/ad")
-uri.query = URI.encode_www_form('query' => 'https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya')
+uri.query = URI.encode_www_form('query' => 'https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

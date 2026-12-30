@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node ad.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya",
+  "query": "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/mobilebg/ad?${params}`, {

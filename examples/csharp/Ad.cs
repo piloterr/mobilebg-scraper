@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya");
+    "query=" + Uri.EscapeDataString("https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/mobilebg/ad?" + query);
 var body = await response.Content.ReadAsStringAsync();

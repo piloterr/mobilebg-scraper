@@ -14,7 +14,7 @@ public class AdExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya");
+        String query = "query=" + enc("https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/mobilebg/ad?" + query))

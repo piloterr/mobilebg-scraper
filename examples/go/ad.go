@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.mobile.bg/obiava-11794493197623634-audi-s8-garantsiya")
+	params.Set("query", "https://www.mobile.bg/obiava-11785746636843340-audi-a1-1-4-benzin")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/mobilebg/ad?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
